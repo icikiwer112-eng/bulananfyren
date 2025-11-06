@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keuangan FYREN STORE</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="app">
+    <div class="left">
+      <h1>Keuangan FYREN STORE</h1>
+      <div class="controls">
+        <button id="btnAddRow" class="btn">Tambah Baris</button>
+        <button id="btnExport" class="btn-ghost">Export XLSX</button>
+        <button id="modeToggle" class="btn-ghost">Mode HP</button>
+      </div>
+
+      <table id="dataTable">
+        <thead>
+          <tr>
+            <th>No</th><th>Tanggal</th><th>Product</th><th>Qty</th>
+            <th>Harga Beli</th><th>Harga Jual</th><th>Laba</th><th>Jumlah</th><th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+        <tfoot>
+          <tr>
+            <td colspan="4">TOTAL</td>
+            <td id="sumHargaBeli" class="number">Rp 0</td>
+            <td id="sumHargaJual" class="number">Rp 0</td>
+            <td id="sumLaba" class="number">Rp 0</td>
+            <td id="sumJumlah" class="number">Rp 0</td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+
+      <div class="month-nav">
+        <button id="prevMonth" class="nav-btn">&lt;</button>
+        <div id="monthDisplay" style="font-weight:700;"></div>
+        <button id="nextMonth" class="nav-btn">&gt;</button>
+      </div>
+    </div>
+
+    <div class="right">
+      <h3>Total Bulanan</h3>
+      <div class="totals-panel">
+        <div class="line"><div class="lbl">Total Harga Beli</div><div id="rbBeli" class="val">Rp 0</div></div>
+        <div class="line"><div class="lbl">Total Harga Jual</div><div id="rbJual" class="val">Rp 0</div></div>
+        <div class="line"><div class="lbl">Total Laba</div><div id="rbLaba" class="val">Rp 0</div></div>
+        <div class="line"><div class="lbl">Total Jumlah</div><div id="rbJumlah" class="val">Rp 0</div></div>
+      </div>
+      <div class="muted-note">Semua total otomatis terhitung dari baris transaksi.</div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="overlay">
+    <div class="modal">
+      <h3>Edit Baris</h3>
+      <label>Tanggal</label><input id="m_date" type="date" />
+      <label>Nama Product</label><input id="m_product" type="text" />
+      <label>Qty</label><input id="m_qty" type="number" />
+      <label>Harga Beli</label><input id="m_hb" type="number" />
+      <label>Harga Jual</label><input id="m_hj" type="number" />
+      <label>Laba</label><input id="m_laba" type="number" />
+      <label>Jumlah</label><input id="m_jumlah" type="number" />
+      <div class="modal-btns">
+        <button id="saveModal" class="btn">Simpan</button>
+        <button id="cancelModal" class="btn-ghost">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
